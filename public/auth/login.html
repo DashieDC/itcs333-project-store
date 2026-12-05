@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Campus Marketplace</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        input, button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        button {
+            background: #1a4f8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Login</h1>
+
+    <form id="login-form">
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+        >
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <section id="account" hidden>
+        <h2>Welcome!</h2>
+        <p id="user-info"></p>
+        <button type="button" id="logout-button">Logout</button>
+    </section>
+
+    <p>
+        Don't have an account?
+        <a href="register.html">Register</a>
+    </p>
+
+    <p>
+        <a href="../index.html">Back to Home</a>
+    </p>
+
+    <script src="auth.js"></script>
+</body>
+</html>

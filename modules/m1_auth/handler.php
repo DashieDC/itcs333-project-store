@@ -1,75 +1,155 @@
 <?php
 declare(strict_types=1);
 
-/**
- * PROVIDED STUB — m1_auth reference implementation (contract-compliant).
- * Used by the autograder and by teammates developing against your module.
- */
-
+// Get request information
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $method = http_method();
 $pdo = db();
 
-/** Find a user row by username. */
-function m1_find_user(PDO $pdo, string $username): ?array
+// Find user by username
+function auth_get_user(PDO $pdo, string $username): ?array
 {
-    $stmt = $pdo->prepare('SELECT id, username, password_hash, is_admin FROM users WHERE username = ?');
-    $stmt->execute([$username]);
-    $row = $stmt->fetch();
-    return $row ?: null;
+    $query = $pdo->prepare(
+        'SELECT id, username, password_hash, is_admin
+         FROM users
+         WHERE username = ?'
+    );
+
+    $query->execute([$username]);
+
+    $user = $query->fetch();
+
+    return $user ?: null;
 }
 
-function m1_public_user(array $u): array
+// Return public user information
+function auth_user_data(array $user): array
 {
-    return ['id' => (int) $u['id'], 'username' => $u['username'], 'is_admin' => (int) $u['is_admin']];
+    return [
+        'id' => (int) $user['id'],
+        'username' => $user['username'],
+        'is_admin' => (int) $user['is_admin']
+    ];
 }
 
-switch (true) {
-    case $method === 'POST' && $rest === '/register': {
-        $b = json_body();
-        $username = trim((string) ($b['username'] ?? ''));
-        $password = (string) ($b['password'] ?? '');
-        $isAdmin = !empty($b['is_admin']) ? 1 : 0;
-        $fields = [];
-        if ($username === '') $fields['username'] = 'required';
-        if ($password === '') $fields['password'] = 'required';
-        if ($fields) send_error(422, 'VALIDATION', ['fields' => $fields]);
-        if (m1_find_user($pdo, $username)) send_error(409, 'USERNAME_TAKEN');
-        $id = db_insert_and_get_id($pdo, 'users', [
+// Handle authentication requests
+switch ($method . ' ' . $rest) {
+
+    // REGISTER
+    case 'POST /register':
+
+        $data = json_body();
+
+        $username = trim((string) ($data['username'] ?? ''));
+        $password = (string) ($data['password'] ?? '');
+        $isAdmin = !empty($data['is_admin']) ? 1 : 0;
+
+        $errors = [];
+
+        if ($username === '') {
+            $errors['username'] = 'required';
+        }
+
+        if ($password === '') {
+            $errors['password'] = 'required';
+        }
+
+        if (!empty($errors)) {
+            send_error(422, 'VALIDATION', [
+                'fields' => $errors
+            ]);
+        }
+
+        if (auth_get_user($pdo, $username) !== null) {
+            send_error(409, 'USERNAME_TAKEN');
+        }
+
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $userId = db_insert_and_get_id($pdo, 'users', [
             'username' => $username,
-            'password_hash' => password_hash($password, PASSWORD_DEFAULT),
-            'is_admin' => $isAdmin,
+            'password_hash' => $passwordHash,
+            'is_admin' => $isAdmin
         ]);
-        send_json(201, ['id' => $id, 'username' => $username, 'is_admin' => $isAdmin]);
-    }
 
-    case $method === 'POST' && $rest === '/login': {
-        $b = json_body();
-        $u = isset($b['username']) ? m1_find_user($pdo, (string) $b['username']) : null;
-        if (!$u || !password_verify((string) ($b['password'] ?? ''), $u['password_hash'])) {
+        send_json(201, [
+            'id' => $userId,
+            'username' => $username,
+            'is_admin' => $isAdmin
+        ]);
+
+        break;
+
+    // LOGIN
+    case 'POST /login':
+
+        $data = json_body();
+
+        $username = (string) ($data['username'] ?? '');
+        $password = (string) ($data['password'] ?? '');
+
+        $user = auth_get_user($pdo, $username);
+
+        if (
+            $user === null ||
+            !password_verify($password, $user['password_hash'])
+        ) {
             send_error(401, 'INVALID_CREDENTIALS');
         }
+
         session_regenerate_id(true);
-        $_SESSION['user_id'] = (int) $u['id'];
-        $_SESSION['username'] = $u['username'];
-        send_json(200, m1_public_user($u) + ['token' => session_id()]);
-    }
 
-    case $method === 'POST' && $rest === '/logout': {
+        $_SESSION['user_id'] = (int) $user['id'];
+        $_SESSION['username'] = $user['username'];
+
+        send_json(200, auth_user_data($user) + [
+            'token' => session_id()
+        ]);
+
+        break;
+
+    // LOGOUT
+    case 'POST /logout':
+
         $_SESSION = [];
+
         session_destroy();
-        send_json(200, ['ok' => true]);
-    }
 
-    case $method === 'GET' && $rest === '/me': {
-        if (empty($_SESSION['user_id'])) send_error(401, 'AUTH_REQUIRED');
-        $stmt = $pdo->prepare('SELECT id, username, is_admin FROM users WHERE id = ?');
-        $stmt->execute([(int) $_SESSION['user_id']]);
-        $u = $stmt->fetch();
-        if (!$u) send_error(401, 'AUTH_REQUIRED');
-        send_json(200, m1_public_user($u));
-    }
+        send_json(200, [
+            'ok' => true
+        ]);
 
+        break;
+
+    // CURRENT USER
+    case 'GET /me':
+
+        if (empty($_SESSION['user_id'])) {
+            send_error(401, 'AUTH_REQUIRED');
+        }
+
+        $query = $pdo->prepare(
+            'SELECT id, username, is_admin
+             FROM users
+             WHERE id = ?'
+        );
+
+        $query->execute([
+            (int) $_SESSION['user_id']
+        ]);
+
+        $user = $query->fetch();
+
+        if (!$user) {
+            send_error(401, 'AUTH_REQUIRED');
+        }
+
+        send_json(200, auth_user_data($user));
+
+        break;
+
+    // UNKNOWN REQUEST
     default:
+
         send_error(404, 'NOT_FOUND');
 }
