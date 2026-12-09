@@ -5,11 +5,11 @@
 ## Members & module allocation
 | Student ID | Name | Module(s) owned |
 |---|---|---|
-| 202205075 |Zainab Mohamed Moosa  | m1_auth |
-| 20XXXXXX |  | m2_catalog |
-| 20XXXXXX |  | m3_cart |
-| 20XXXXXX |  | m4_orders |
-| 20XXXXXX |  | m5_admin |
+| 202205075 | Zainab Mohamed Moosa  | m1_auth |
+| 202304487 | Ibtisam Mohsen Ali | m2_catalog |
+| 202309155 | Zainab Husain Abdullah | m3_cart |
+| 202400485 | Dania Ahmed | m4_orders |
+| 202404317 | Fatema Ebrahim Salman | m5_admin |
 
 (For a 4-member team, one student takes m3_cart + m4_orders. For 3 members, also merge m1_auth + m5_admin.)
 
