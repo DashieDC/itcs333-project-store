@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Campus Marketplace</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+            background: #1a4f8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .total {
+            font-weight: bold;
+        }
+
+        .error-banner {
+            display: none;
+            background: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #f5c6c0;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin: 12px 0;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <h1>Checkout</h1>
+
+    <p>Ready to buy everything in your cart? Click below to place your order.</p>
+
+    <button type="button" id="place-order-button">Place Order</button>
+
+    <p id="message" role="status"></p>
+
+    <div id="order-result"></div>
+
+    <p>
+        <a href="orders.html">My Orders</a>
+    </p>
+
+    <p>
+        <a href="../index.html">Back to Home</a>
+    </p>
+
+    <script src="../app.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>
