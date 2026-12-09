@@ -5,27 +5,239 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Marketplace</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    a {
+      color: #1a4f8a;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 24px;
+      background: white;
+      border-bottom: 3px solid #1a4f8a;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #1a4f8a;
+    }
+
+    header nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #444;
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      color: #1a4f8a;
+      font-weight: bold;
+    }
+
+    /* TOP BANNER */
+    .hero {
+      background: #1a4f8a;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      opacity: 0.9;
+    }
+
+    .hero .btn {
+      background: white;
+      color: #1a4f8a;
+      margin: 0 6px;
+    }
+
+    .hero .btn:hover {
+      background: #e6eef7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    main h2 {
+      color: #1a4f8a;
+    }
+
+    /* quick links */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .quick-links a {
+      display: block;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      text-decoration: none;
+      color: #222;
+      border-top: 4px solid #1a4f8a;
+    }
+
+    .quick-links a:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .quick-links strong {
+      display: block;
+      color: #1a4f8a;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .quick-links span {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* products (the cards are made by app.js) */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #1a4f8a;
+      font-weight: bold;
+    }
+
+    .empty-state {
+      color: #777;
+    }
+
+    .error-banner {
+      background: #fdecea;
+      color: #b71c1c;
+      border: 1px solid #f5c6c0;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+      padding: 24px;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
+    <!-- links with href="#" are for pages that arent made yet,
+         swap the # for your page (e.g. cart/cart.html) when its done -->
+    <nav id="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Cart</a>
+      <a href="orders/orders.html">My Orders</a>
+      <a href="#">Admin</a>
+      <a href="auth/login.html">Login</a>
+    </nav>
   </header>
+
+  <section class="hero">
+    <h2>Buy and sell on campus</h2>
+    <p>Books, gadgets, and everything in between, from students to students.</p>
+    <a href="auth/register.html" class="btn">Create Account</a>
+    <a href="auth/login.html" class="btn">Login</a>
+  </section>
+
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <!-- same here, swap the # for your page -->
+    <div class="quick-links">
+      <a href="#">
+        <strong>Browse Products</strong>
+        <span>See everything for sale</span>
+      </a>
+      <a href="#">
+        <strong>My Cart</strong>
+        <span>Items you're about to buy</span>
+      </a>
+      <a href="orders/checkout.html">
+        <strong>Checkout</strong>
+        <span>Place an order for what's in your cart</span>
+      </a>
+      <a href="orders/orders.html">
+        <strong>My Orders</strong>
+        <span>See your order history</span>
+      </a>
+      <a href="auth/login.html">
+        <strong>My Account</strong>
+        <span>Login, logout and see your details</span>
+      </a>
+      <a href="#">
+        <strong>Admin</strong>
+        <span>Manage products and sales</span>
+      </a>
+    </div>
+
     <section id="app">
       <h2>Products</h2>
-      <div id="product-list" class="products"></div>
+      <!-- app.js replaces this with the product cards -->
+      <div id="product-list" class="products">
+        <p class="empty-state">No products to show yet.</p>
+      </div>
     </section>
   </main>
+
+  <footer>ITCS333 Campus Marketplace</footer>
+
   <script src="app.js"></script>
 </body>
 </html>
