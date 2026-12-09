@@ -20,6 +20,7 @@
 | 6 |  |  |
 | 10 |  |  |
 | 13 |  |  |
+| 14 | Fatema Ebrahim Salman | m5_admin: handler.php (product CRUD, sales report, admin log) + admin page (public/admin) |
 
 ## Integration issue log (Week 13 sprint)
 | Date | Module(s) | Issue | Resolution |
