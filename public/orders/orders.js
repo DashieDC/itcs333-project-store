@@ -1,27 +1,28 @@
 'use strict';
 
-// m4 orders frontend - used by checkout.html, orders.html and order.html
-// uses apiFetch() and escapeHtml() from ../app.js
+// js for my orders pages (checkout, my orders, order details)
+// apiFetch and escapeHtml come from app.js
 
 const message = document.getElementById('message');
 const placeOrderButton = document.getElementById('place-order-button');
+const checkoutCard = document.getElementById('checkout-card');
 const orderResult = document.getElementById('order-result');
 const ordersList = document.getElementById('orders-list');
 const orderDetails = document.getElementById('order-details');
 
 
-// ---------- helpers ----------
+// .....HELPERS.....
 
 function showMessage(text, isError = false) {
     if (!message) return;
 
     message.textContent = text;
-    message.style.color = isError ? 'red' : 'green';
+    message.className = isError ? 'msg-error' : 'msg-success';
 }
 
 function showLoginMessage() {
     message.innerHTML = 'Please <a href="../auth/login.html">login</a> first.';
-    message.style.color = 'red';
+    message.className = 'msg-error';
 }
 
 function formatPrice(amount) {
@@ -33,13 +34,13 @@ function formatDate(value) {
     return isNaN(date) ? value : date.toLocaleString();
 }
 
-// builds the items table for one order
+// table of the items in an order
 function itemsTable(items) {
     let rows = '';
     for (const item of items) {
         rows += `
             <tr>
-                <td>#${item.product_id}</td>
+                <td>Product #${item.product_id}</td>
                 <td>${item.qty}</td>
                 <td>${formatPrice(item.unit_price)}</td>
                 <td>${formatPrice(item.unit_price * item.qty)}</td>
@@ -53,20 +54,25 @@ function itemsTable(items) {
         </table>`;
 }
 
-// shows a full order (used after checkout and on the details page)
+// the whole order card, i use it after checkout and on the details page
 function orderHtml(order) {
     return `
-        <p><strong>Order #${order.id}</strong></p>
-        <p>Date: ${escapeHtml(formatDate(order.created_at))}</p>
-        ${itemsTable(order.items)}
-        <p class="total">Total: ${formatPrice(order.total)}</p>`;
+        <div class="card">
+            <div class="order-info">
+                <strong>Order #${order.id}</strong>
+                <span>${escapeHtml(formatDate(order.created_at))}</span>
+            </div>
+            ${itemsTable(order.items)}
+            <p class="total">Total: ${formatPrice(order.total)}</p>
+        </div>`;
 }
 
 
-// ---------- checkout page ----------
+// ...CHECKOUT....
 
 if (placeOrderButton) {
     placeOrderButton.addEventListener('click', async function () {
+        // disable so they cant click twice and order twice
         placeOrderButton.disabled = true;
 
         try {
@@ -75,7 +81,7 @@ if (placeOrderButton) {
                 credentials: 'same-origin'
             });
 
-            // apiFetch already showed the banner if a service is down
+            // null means a service is down (apiFetch shows the banner)
             if (!res) {
                 placeOrderButton.disabled = false;
                 return;
@@ -85,9 +91,9 @@ if (placeOrderButton) {
 
             if (res.status === 201) {
                 showMessage('Your order has been placed!');
+                checkoutCard.hidden = true;
                 orderResult.innerHTML = orderHtml(data) +
-                    `<p><a href="order.html?id=${data.id}">View order</a></p>`;
-                placeOrderButton.hidden = true;
+                    `<a href="order.html?id=${data.id}" class="btn">View Order</a>`;
                 return;
             }
 
@@ -109,26 +115,33 @@ if (placeOrderButton) {
 }
 
 
-// ---------- order history page ----------
+// ...MY ORDERS...
 
 async function loadOrders() {
+    ordersList.innerHTML = '<p class="empty-state">Loading...</p>';
+
     try {
         const res = await apiFetch('/api/orders', { credentials: 'same-origin' });
-        if (!res) return;
+        if (!res) {
+            ordersList.hidden = true;
+            return;
+        }
 
         const data = await res.json();
 
         if (res.status === 401) {
+            ordersList.hidden = true;
             showLoginMessage();
             return;
         }
         if (!res.ok) {
+            ordersList.hidden = true;
             showMessage('Could not load your orders.', true);
             return;
         }
 
         if (data.data.length === 0) {
-            ordersList.innerHTML = '<p>You have no orders yet.</p>';
+            ordersList.innerHTML = '<p class="empty-state">You have no orders yet.</p>';
             return;
         }
 
@@ -136,18 +149,20 @@ async function loadOrders() {
         for (const order of data.data) {
             rows += `
                 <tr>
-                    <td><a href="order.html?id=${order.id}">#${order.id}</a></td>
+                    <td><strong>#${order.id}</strong></td>
                     <td>${escapeHtml(formatDate(order.created_at))}</td>
                     <td>${formatPrice(order.total)}</td>
+                    <td><a href="order.html?id=${order.id}" class="btn btn-small">View</a></td>
                 </tr>`;
         }
 
         ordersList.innerHTML = `
             <table>
-                <tr><th>Order</th><th>Date</th><th>Total</th></tr>
+                <tr><th>Order</th><th>Date</th><th>Total</th><th></th></tr>
                 ${rows}
             </table>`;
     } catch (error) {
+        ordersList.hidden = true;
         showMessage('Something went wrong, please try again.', true);
     }
 }
@@ -157,10 +172,10 @@ if (ordersList) {
 }
 
 
-// ---------- order details page ----------
+// ...ORDER DETAILS...
 
 async function loadOrderDetails() {
-    // the id comes from the url, e.g. order.html?id=10
+    // get the id from the link (order.html?id=5)
     const id = new URLSearchParams(window.location.search).get('id');
 
     if (!id) {

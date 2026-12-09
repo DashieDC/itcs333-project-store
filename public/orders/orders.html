@@ -4,62 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Orders - Campus Marketplace</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 60px auto;
-            padding: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 8px;
-            border-bottom: 1px solid #ccc;
-        }
-
-        a {
-            color: #1a4f8a;
-        }
-
-        .error-banner {
-            display: none;
-            background: #fdecea;
-            color: #b71c1c;
-            border: 1px solid #f5c6c0;
-            padding: 10px 14px;
-            border-radius: 4px;
-            margin: 12px 0;
-        }
-
-        #message {
-            margin-top: 15px;
-        }
-    </style>
+    <link rel="stylesheet" href="orders.css">
 </head>
 <body>
 
-    <div id="error-banner" class="error-banner" role="alert"></div>
+    <header class="site-header">
+        <a href="../index.html" class="logo">Campus Marketplace</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="orders.html" class="active">My Orders</a>
+            <a href="../auth/login.html">Account</a>
+        </nav>
+    </header>
 
-    <h1>My Orders</h1>
+    <main class="container">
+        <div id="error-banner" class="error-banner" role="alert"></div>
 
-    <p id="message" role="status"></p>
+        <h1>My Orders</h1>
+        <p class="subtitle">All the orders you've placed.</p>
 
-    <div id="orders-list"></div>
+        <p id="message" role="status"></p>
 
-    <p>
-        <a href="checkout.html">Go to Checkout</a>
-    </p>
-
-    <p>
-        <a href="../index.html">Back to Home</a>
-    </p>
+        <div id="orders-list" class="card"></div>
+    </main>
 
     <script src="../app.js"></script>
     <script src="orders.js"></script>

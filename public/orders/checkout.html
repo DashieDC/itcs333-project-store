@@ -4,83 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Campus Marketplace</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 60px auto;
-            padding: 20px;
-        }
-
-        button {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin: 12px 0;
-            background: #1a4f8a;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: default;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 8px;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .total {
-            font-weight: bold;
-        }
-
-        .error-banner {
-            display: none;
-            background: #fdecea;
-            color: #b71c1c;
-            border: 1px solid #f5c6c0;
-            padding: 10px 14px;
-            border-radius: 4px;
-            margin: 12px 0;
-        }
-
-        #message {
-            margin-top: 15px;
-        }
-    </style>
+    <link rel="stylesheet" href="orders.css">
 </head>
 <body>
 
-    <div id="error-banner" class="error-banner" role="alert"></div>
+    <header class="site-header">
+        <a href="../index.html" class="logo">Campus Marketplace</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="checkout.html" class="active">Checkout</a>
+            <a href="orders.html">My Orders</a>
+            <a href="../auth/login.html">Account</a>
+        </nav>
+    </header>
 
-    <h1>Checkout</h1>
+    <main class="container">
+        <div id="error-banner" class="error-banner" role="alert"></div>
 
-    <p>Ready to buy everything in your cart? Click below to place your order.</p>
+        <h1>Checkout</h1>
+        <p class="subtitle">Place an order for everything in your cart.</p>
 
-    <button type="button" id="place-order-button">Place Order</button>
+        <div class="card" id="checkout-card">
+            <p>When you're ready, click the button below. Your cart will be emptied once the order is placed.</p>
+            <button type="button" id="place-order-button" class="btn">Place Order</button>
+        </div>
 
-    <p id="message" role="status"></p>
+        <p id="message" role="status"></p>
 
-    <div id="order-result"></div>
-
-    <p>
-        <a href="orders.html">My Orders</a>
-    </p>
-
-    <p>
-        <a href="../index.html">Back to Home</a>
-    </p>
+        <div id="order-result"></div>
+    </main>
 
     <script src="../app.js"></script>
     <script src="orders.js"></script>
