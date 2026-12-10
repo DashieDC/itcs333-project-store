@@ -3,10 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart</title>
+    <title>My Cart - Campus Marketplace</title>
+    <link rel="stylesheet" href="cart.css">
 </head>
 <body>
-    <div id="cart-container"></div>
+
+    <header class="site-header">
+        <a href="../index.html" class="logo">Campus Marketplace</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="cart.html" class="active">Cart</a>
+            <a href="../orders/checkout.html">Checkout</a>
+            <a href="../orders/orders.html">My Orders</a>
+            <a href="../auth/login.html">Account</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="error-banner" class="error-banner" role="alert"></div>
+
+        <h1>My Cart</h1>
+        <p class="subtitle">Items you're about to buy.</p>
+
+        <p id="message" role="status"></p>
+
+        <div class="card">
+            <h2>Add a product</h2>
+            <form id="add-form" class="add-form">
+                <div>
+                    <label for="product-id">Product ID</label>
+                    <input type="number" id="product-id" min="1" required>
+                </div>
+                <div>
+                    <label for="add-qty">Quantity</label>
+                    <input type="number" id="add-qty" min="1" value="1" required>
+                </div>
+                <button type="submit" class="btn">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card" id="cart-container"></div>
+    </main>
+
+    <script src="../app.js"></script>
     <script src="cart.js"></script>
 </body>
 </html>
