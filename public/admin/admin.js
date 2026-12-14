@@ -114,6 +114,8 @@ async function deleteProduct(id) {
         loadAdminProducts();
     } else if (res.status === 404) {
         showMessage('Product not found.', true);
+    } else if (res.status === 409) {
+        showMessage('This product is in an order or a cart, so it cannot be deleted.', true);
     } else if (res.status === 401 || res.status === 403) {
         showMessage('You must be logged in as admin.', true);
     } else {
