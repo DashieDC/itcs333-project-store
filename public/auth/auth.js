@@ -6,6 +6,13 @@ const message = document.getElementById('message');
 const account = document.getElementById('account');
 const userInfo = document.getElementById('user-info');
 const logoutButton = document.getElementById('logout-button');
+const registerLink = document.getElementById('register-link');
+const loginTitle = document.getElementById('login-title');
+
+const registerTitle = document.getElementById('register-title');
+const alreadyLoggedIn = document.getElementById('already-logged-in');
+const loggedInInfo = document.getElementById('logged-in-info');
+const registerLoginLink = document.getElementById('register-login-link');
 
 // Display a message
 function showMessage(text, isError = false) {
@@ -38,6 +45,23 @@ async function sendRequest(url, method, data = null) {
     };
 }
 
+// Show or hide registration form
+function updateRegisterPage(user) {
+    if (!registerForm) return;
+
+    const loggedIn = Boolean(user);
+
+    registerForm.hidden = loggedIn;
+
+    if (registerTitle) registerTitle.hidden = loggedIn;
+    if (alreadyLoggedIn) alreadyLoggedIn.hidden = !loggedIn;
+    if (registerLoginLink) registerLoginLink.hidden = loggedIn;
+
+    if (loggedIn && loggedInInfo) {
+        loggedInInfo.textContent = 'Welcome, ' + user.username + '!';
+    }
+}
+
 // REGISTER
 if (registerForm) {
     registerForm.addEventListener('submit', async function (event) {
@@ -47,6 +71,14 @@ if (registerForm) {
         const password = document.getElementById('password').value;
 
         try {
+            // Check if a user is already logged in
+            const currentUser = await sendRequest('/api/auth/me', 'GET');
+
+            if (currentUser.ok) {
+                updateRegisterPage(currentUser.data);
+                return;
+            }
+
             const result = await sendRequest(
                 '/api/auth/register',
                 'POST',
@@ -67,6 +99,18 @@ if (registerForm) {
             showMessage('Could not connect to the server.', true);
         }
     });
+
+    // Check session when registration page opens
+    async function checkRegisterSession() {
+        try {
+            const result = await sendRequest('/api/auth/me', 'GET');
+            updateRegisterPage(result.ok ? result.data : null);
+        } catch (error) {
+            showMessage('Could not check login status.', true);
+        }
+    }
+
+    checkRegisterSession();
 }
 
 // LOGIN
@@ -86,7 +130,6 @@ if (loginForm) {
 
             if (result.ok) {
                 showMessage('Login successful!');
-                loginForm.hidden = true;
                 await loadCurrentUser();
             } else {
                 showMessage('Invalid username or password.', true);
@@ -103,13 +146,20 @@ async function loadCurrentUser() {
         const result = await sendRequest('/api/auth/me', 'GET');
 
         if (result.ok) {
-            account.hidden = false;
+            if (account) account.hidden = false;
+            if (loginForm) loginForm.hidden = true;
+            if (registerLink) registerLink.hidden = true;
+            if (loginTitle) loginTitle.hidden = true;
 
-            userInfo.textContent =
-                'Username: ' + result.data.username +
-                ' | Admin: ' + result.data.is_admin;
+            if (userInfo) {
+                userInfo.textContent =
+                    'Welcome, ' + result.data.username + '!';
+            }
         } else {
-            account.hidden = true;
+            if (account) account.hidden = true;
+            if (loginForm) loginForm.hidden = false;
+            if (registerLink) registerLink.hidden = false;
+            if (loginTitle) loginTitle.hidden = false;
         }
     } catch (error) {
         showMessage('Could not load account information.', true);
@@ -126,9 +176,16 @@ if (logoutButton) {
             );
 
             if (result.ok) {
-                account.hidden = true;
-                loginForm.hidden = false;
-                loginForm.reset();
+                if (account) account.hidden = true;
+
+                if (loginForm) {
+                    loginForm.hidden = false;
+                    loginForm.reset();
+                }
+
+                if (registerLink) registerLink.hidden = false;
+                if (loginTitle) loginTitle.hidden = false;
+
                 showMessage('You have logged out successfully.');
             } else {
                 showMessage('Logout failed.', true);

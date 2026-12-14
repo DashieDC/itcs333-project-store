@@ -42,7 +42,7 @@ switch ($method . ' ' . $rest) {
 
         $username = trim((string) ($data['username'] ?? ''));
         $password = (string) ($data['password'] ?? '');
-        $isAdmin = !empty($data['is_admin']) ? 1 : 0;
+        $isAdmin = 0;
 
         $errors = [];
 
