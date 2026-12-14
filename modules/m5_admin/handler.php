@@ -116,8 +116,12 @@ if ($method == 'DELETE' && preg_match('#^/products/(\d+)$#', $rest, $match)) {
     if (!find_product($pdo, $id)) {
         send_error(404, 'NOT_FOUND');
     }
-    $stmt = $pdo->prepare('DELETE FROM products WHERE id = ?');
-    $stmt->execute([$id]);
+    try {
+        $stmt = $pdo->prepare('DELETE FROM products WHERE id = ?');
+        $stmt->execute([$id]);
+    } catch (PDOException $e) {
+        send_error(409, 'PRODUCT_IN_USE');
+    }
     save_log($pdo, $adminId, 'delete product ' . $id);
     send_json(200, ['deleted' => true]);
 }
