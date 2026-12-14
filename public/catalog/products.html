@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Campus Marketplace</title>
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="../index.html" class="logo">Campus Marketplace</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="../cart/cart.html">Cart</a>
+            <a href="../orders/orders.html">My Orders</a>
+            <a href="../auth/login.html">Account</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="error-banner" class="error-banner" role="alert"></div>
+
+        <h1>Products</h1>
+        <p class="subtitle">Everything for sale on campus.</p>
+
+        <div class="filters">
+            <input type="text" id="search" placeholder="Search products...">
+            <select id="category-filter">
+                <option value="">All categories</option>
+            </select>
+        </div>
+
+        <p id="message" role="status"></p>
+
+        <div id="product-grid" class="products"></div>
+    </main>
+
+    <script src="../app.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>

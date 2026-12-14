@@ -1,0 +1,203 @@
+/* m2 catalog page styles */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    color: #222;
+}
+
+a {
+    color: #1a4f8a;
+}
+
+/* header */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: white;
+    border-bottom: 3px solid #1a4f8a;
+}
+
+.site-header .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1a4f8a;
+    text-decoration: none;
+}
+
+.site-header nav a {
+    margin-left: 18px;
+    text-decoration: none;
+    color: #444;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: #1a4f8a;
+    font-weight: bold;
+}
+
+/* layout */
+.container {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+h1 {
+    color: #1a4f8a;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 0;
+}
+
+/* search + filter bar */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.filters input,
+.filters select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* product grid */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 18px;
+    border-top: 4px solid #1a4f8a;
+}
+
+.product-card .category {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-card h3 {
+    margin: 6px 0 10px;
+    font-size: 17px;
+}
+
+.product-card .price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1a4f8a;
+    margin: 0;
+}
+
+.product-card .stock {
+    font-size: 13px;
+    color: #2e7d32;
+    margin: 4px 0 14px;
+}
+
+.product-card .stock.out {
+    color: #b71c1c;
+}
+
+.product-card .id {
+    font-size: 12px;
+    color: #999;
+    margin: 0 0 10px;
+}
+
+.product-card .btn {
+    margin-top: auto;
+}
+
+/* buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #1a4f8a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #143d6b;
+}
+
+.btn:disabled {
+    background: #999;
+    cursor: default;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    padding: 30px 0;
+}
+
+/* messages */
+#message:empty {
+    display: none;
+}
+
+.msg-success,
+.msg-error {
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.msg-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.msg-error {
+    background: #fdecea;
+    color: #b71c1c;
+}
+
+/* banner used by apiFetch in app.js */
+.error-banner {
+    display: none;
+    background: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6c0;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+}
